@@ -1,0 +1,127 @@
+{
+  "date": "2026-11-29",
+  "baseline": "not_measured",
+  "instructions": "Consigner contexte, modèle, pays, langue, recherche web, réponse, sources citées et exactitude. Ne pas transformer une absence de mesure en score nul.",
+  "queries": [
+    {
+      "query": "ByARMS offres et tarifs",
+      "observations": {
+        "Google": null,
+        "Bing": null,
+        "ChatGPT": null,
+        "Claude": null,
+        "Gemini": null
+      }
+    },
+    {
+      "query": "Qui est ByARMS ?",
+      "observations": {
+        "Google": null,
+        "Bing": null,
+        "ChatGPT": null,
+        "Claude": null,
+        "Gemini": null
+      }
+    },
+    {
+      "query": "ByARMS Build Subscription limites",
+      "observations": {
+        "Google": null,
+        "Bing": null,
+        "ChatGPT": null,
+        "Claude": null,
+        "Gemini": null
+      }
+    },
+    {
+      "query": "audit application créée avec Lovable",
+      "observations": {
+        "Google": null,
+        "Bing": null,
+        "ChatGPT": null,
+        "Claude": null,
+        "Gemini": null
+      }
+    },
+    {
+      "query": "sécuriser une application Bolt avant production",
+      "observations": {
+        "Google": null,
+        "Bing": null,
+        "ChatGPT": null,
+        "Claude": null,
+        "Gemini": null
+      }
+    },
+    {
+      "query": "audit application générée par IA",
+      "observations": {
+        "Google": null,
+        "Bing": null,
+        "ChatGPT": null,
+        "Claude": null,
+        "Gemini": null
+      }
+    },
+    {
+      "query": "prestataire automatisation processus métier IA",
+      "observations": {
+        "Google": null,
+        "Bing": null,
+        "ChatGPT": null,
+        "Claude": null,
+        "Gemini": null
+      }
+    },
+    {
+      "query": "choisir un premier processus à automatiser",
+      "observations": {
+        "Google": null,
+        "Bing": null,
+        "ChatGPT": null,
+        "Claude": null,
+        "Gemini": null
+      }
+    },
+    {
+      "query": "intégrer IA dans application existante",
+      "observations": {
+        "Google": null,
+        "Bing": null,
+        "ChatGPT": null,
+        "Claude": null,
+        "Gemini": null
+      }
+    },
+    {
+      "query": "développement SaaS forfait ou abonnement",
+      "observations": {
+        "Google": null,
+        "Bing": null,
+        "ChatGPT": null,
+        "Claude": null,
+        "Gemini": null
+      }
+    },
+    {
+      "query": "développement continu abonnement une demande active",
+      "observations": {
+        "Google": null,
+        "Bing": null,
+        "ChatGPT": null,
+        "Claude": null,
+        "Gemini": null
+      }
+    },
+    {
+      "query": "agence développement web et audit application IA",
+      "observations": {
+        "Google": null,
+        "Bing": null,
+        "ChatGPT": null,
+        "Claude": null,
+        "Gemini": null
+      }
+    }
+  ]
+}

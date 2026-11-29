@@ -22,7 +22,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <Link href="/" className="m-brand" aria-label="ByARMS, accueil"><span className="m-legacy-logo"><Image src="/byarms-logo.png" alt="" fill sizes="58px" /></span>ByARMS</Link>
       <p>Vos ambitions numériques.<br />Notre responsabilité technique.</p>
       <div><Link href="/offres">Nos offres</Link>{CATEGORIES.map(c => <Link key={c.id} href={c.path}>{c.name}</Link>)}<Link href="/diagnostic">Parler de mon projet</Link></div>
-      <div><Link href="/ada">Notre production avec ADA</Link><Link href="/confiance">Nos engagements</Link><Link href="/realisations">Réalisations</Link><Link href="/cas-usage">Cas d’usage IA</Link><Link href="/guides">Guides</Link><a href="https://ada.byarms.com" target="_blank" rel="noopener noreferrer">Documentation ADA</a></div>
+      <div><Link href="/ada">Notre production avec ADA</Link><Link href="/a-propos">À propos de ByARMS</Link><Link href="/confiance">Nos engagements</Link><Link href="/realisations">Réalisations</Link><Link href="/cas-usage">Cas d’usage IA</Link><Link href="/guides">Guides</Link><a href="https://ada.byarms.com" target="_blank" rel="noopener noreferrer">Documentation ADA</a></div>
     </div><div className="m-footer-bottom"><p>© {new Date().getFullYear()} ARMS INTERNATIONAL LTD · Company number 17382099</p><div><Link href="/mentions-legales">Informations légales</Link><Link href="/confidentialite">Confidentialité</Link></div></div></footer>
   </MarketingMotion>
 }

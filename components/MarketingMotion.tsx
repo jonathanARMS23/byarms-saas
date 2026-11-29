@@ -70,7 +70,7 @@ export function MarketingMotion({ children }: { children: ReactNode }) {
           observer?.unobserve(entry.target)
         })
       }, { threshold: 0.08 })
-      el.querySelectorAll<HTMLElement>('.m-hero-copy > *, .m-section-head, .m-offer, .m-steps article, .m-principles article, .m-founder, .m-closing, .m-intro').forEach((node, index) => {
+      el.querySelectorAll<HTMLElement>('.m-section-head, .m-offer, .m-steps article, .m-principles article, .m-founder, .m-closing').forEach((node, index) => {
         node.dataset.motionIndex = String(index)
         observer?.observe(node)
       })

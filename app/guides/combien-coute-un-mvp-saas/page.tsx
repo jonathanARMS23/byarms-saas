@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Shell, Intro, CTA, BottomCTA } from '@/components/Marketing'
 import { JsonLd } from '@/components/JsonLd'
-import { pageGraph } from '@/lib/schema'
+import { EditorialNote } from '@/components/EditorialNote'
+import { articleGraph } from '@/lib/schema'
 
 export const metadata: Metadata = {
   title: 'Combien coûte un MVP SaaS ? Fourchettes et critères',
@@ -20,9 +21,9 @@ const ROWS: Array<[string, string, string, string]> = [
 
 export default function Page() {
   return <Shell>
-    <JsonLd data={pageGraph([{ name: 'Guides', path: '/guides' }, { name: 'Combien coûte un MVP SaaS ?', path: '/guides/combien-coute-un-mvp-saas' }])} />
+    <JsonLd data={articleGraph({ title: 'Combien coûte un MVP SaaS ?', description: 'Fourchettes ByARMS et critères de comparaison des devis de MVP SaaS.', slug: 'combien-coute-un-mvp-saas', updated: '2026-11-29', citations: ['https://byarms.com/product-launch', 'https://byarms.com/confiance'] })} />
     <Intro eyebrow="Guides / Budget" title="Combien coûte un MVP SaaS ?" text="Le prix d’un MVP dépend moins de la technologie que du périmètre, du niveau de finition exigé et de qui porte le risque de dépassement. Ce guide donne des repères et une grille de lecture pour comparer des devis." />
-    <section className="m-section" style={{paddingTop:0}}><p className="m-brief"><strong>En bref.</strong> Un MVP, ou produit minimum viable, est la première version d’un logiciel qui permet à ses utilisateurs d’accomplir une tâche essentielle en conditions réelles. Son coût varie selon l’approche choisie : un freelance, une agence au temps passé, un studio au forfait ou une équipe interne. Chez ByARMS, Build Complete se situe à titre indicatif entre 10 000 et 35 000 € HT, avec un périmètre, des livrables et un calendrier définis après cadrage. Les projets complexes peuvent dépasser cette fourchette.</p></section>
+    <section className="m-section" style={{paddingTop:0}}><EditorialNote updated="2026-11-29" /><p className="m-brief"><strong>En bref.</strong> Un MVP, ou produit minimum viable, est la première version d’un logiciel qui permet à ses utilisateurs d’accomplir une tâche essentielle en conditions réelles. Son coût varie selon l’approche choisie : un freelance, une agence au temps passé, un studio au forfait ou une équipe interne. Chez ByARMS, Build Complete se situe à titre indicatif entre 10 000 et 35 000 € HT, avec un périmètre, des livrables et un calendrier définis après cadrage. Les projets complexes peuvent dépasser cette fourchette.</p></section>
     <section className="m-section" style={{paddingTop:0}}>
       <div className="m-section-head"><div><p className="m-eyebrow">Repères</p><h2>Les fourchettes de coût selon l’approche</h2></div><p>Repères issus de notre pratique. Les prix de tiers varient selon le pays, l’expérience et le périmètre.</p></div>
       <div className="m-table-wrap">
@@ -76,6 +77,7 @@ export default function Page() {
         <details><summary>Le développement avec l’IA rend-il le MVP moins cher ?</summary><p>Il accélère certaines étapes et permet de tenir un forfait plus serré, à condition que le cadre de revue et de test soit solide. C’est le rôle d’<Link href="/ada">ADA, notre AI Engineering OS</Link>. Le prix dépend toujours du périmètre et du niveau de finition.</p></details>
       </div>
     </section>
+    <section className="m-section" style={{paddingTop:0}}><h2>Pour choisir votre modalité</h2><p>Consultez le guide <Link href="/guides/developpement-forfait-ou-abonnement">développement au forfait ou par abonnement</Link>. Les tarifs ByARMS renvoient à <Link href="/product-launch">notre catalogue Build</Link> ; les comparaisons d’approches sont des repères qualitatifs, sans étude chiffrée des prix du marché.</p></section>
     <BottomCTA />
   </Shell>
 }

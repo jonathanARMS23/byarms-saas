@@ -14,7 +14,11 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   async redirects() {
-    return [{ source: '/infinite', destination: '/product-launch#subscription', permanent: true }];
+    return [
+      { source: '/:path*', has: [{ type: 'host', value: 'www[.]byarms[.]com' }], destination: 'https://byarms.com/:path*', permanent: true },
+      { source: '/:path*', has: [{ type: 'header', key: 'x-forwarded-proto', value: 'http' }], destination: 'https://byarms.com/:path*', permanent: true },
+      { source: '/infinite', destination: '/product-launch#subscription', permanent: true },
+    ];
   },
   async headers() {
     return [

@@ -1,0 +1,514 @@
+{
+  "base": "http://127.0.0.1:3102",
+  "pages": {
+    "/": {
+      "status": 200,
+      "final_path": "/",
+      "title": "ByARMS — Production numérique augmentée par IA",
+      "description": "Build, AI, Care : création SaaS, web et mobile, automatisation et intégration IA, audit et fiabilisation. Vos ambitions numériques. Notre responsabilité technique.",
+      "canonical": [
+        "https://byarms.com"
+      ],
+      "h1": [
+        "Vos ambitions numériques.Notre responsabilité technique."
+      ],
+      "lang": "fr",
+      "og_title": "ByARMS — Vos ambitions numériques. Notre responsabilité technique.",
+      "og_image": "https://byarms.com/opengraph-image?7d08379d99f52e8a",
+      "twitter_card": "summary_large_image",
+      "robots": "index, follow",
+      "json_ld_blocks": 1,
+      "image_alt_missing": 0,
+      "html_bytes": 66796,
+      "x_robots_tag": null
+    },
+    "/product-launch": {
+      "status": 200,
+      "final_path": "/product-launch",
+      "title": "Développement SaaS, web et mobile sur mesure — Build | ByARMS",
+      "description": "Créez votre SaaS, MVP ou application web et mobile avec ByARMS. Build Complete : 10 000 à 35 000 € HT. Build Subscription : 1 900 € HT/mois.",
+      "canonical": [
+        "https://byarms.com/product-launch"
+      ],
+      "h1": [
+        "De votre idée à votre produit numérique."
+      ],
+      "lang": "fr",
+      "og_title": "Développement SaaS, web et mobile sur mesure — Build | ByARMS",
+      "og_image": "https://byarms.com/opengraph-image",
+      "twitter_card": "summary_large_image",
+      "robots": "index, follow",
+      "json_ld_blocks": 2,
+      "image_alt_missing": 0,
+      "html_bytes": 66599,
+      "x_robots_tag": null
+    },
+    "/ai-operations": {
+      "status": 200,
+      "final_path": "/ai-operations",
+      "title": "Automatisation IA et intégration en entreprise — AI | ByARMS",
+      "description": "Automatisez vos processus métier ou intégrez l’IA à vos logiciels. AI Automation : 1 000 à 7 900 € HT. AI Integration : 2 000 à 14 900 € HT.",
+      "canonical": [
+        "https://byarms.com/ai-operations"
+      ],
+      "h1": [
+        "L’intelligence artificielle au service de votre entreprise."
+      ],
+      "lang": "fr",
+      "og_title": "Automatisation IA et intégration en entreprise — AI | ByARMS",
+      "og_image": "https://byarms.com/opengraph-image",
+      "twitter_card": "summary_large_image",
+      "robots": "index, follow",
+      "json_ld_blocks": 2,
+      "image_alt_missing": 0,
+      "html_bytes": 60686,
+      "x_robots_tag": null
+    },
+    "/offres": {
+      "status": 200,
+      "final_path": "/offres",
+      "title": "Nos offres Build, AI et Care : prestations et tarifs | ByARMS",
+      "description": "Comparez Build, AI et Care : création SaaS, automatisation et intégration IA, audit et fiabilisation. Prestations, tarifs HT et modalités ByARMS.",
+      "canonical": [
+        "https://byarms.com/offres"
+      ],
+      "h1": [
+        "Trois façons de faire avancer vos ambitions numériques."
+      ],
+      "lang": "fr",
+      "og_title": "Build, AI, Care — Les offres ByARMS",
+      "og_image": "https://byarms.com/opengraph-image",
+      "twitter_card": "summary_large_image",
+      "robots": "index, follow",
+      "json_ld_blocks": 2,
+      "image_alt_missing": 0,
+      "html_bytes": 47263,
+      "x_robots_tag": null
+    },
+    "/care": {
+      "status": 200,
+      "final_path": "/care",
+      "title": "Audit et fiabilisation d’applications IA — Care | ByARMS",
+      "description": "Audit de code généré par IA, Lovable ou Bolt, et fiabilisation de votre SaaS. Care Audit dès 2 000 € HT ; Care Remediation dès 4 900 € HT.",
+      "canonical": [
+        "https://byarms.com/care"
+      ],
+      "h1": [
+        "Votre application créée avec l’IA mérite des fondations fiables."
+      ],
+      "lang": "fr",
+      "og_title": "Audit et fiabilisation d’applications IA — Care | ByARMS",
+      "og_image": "https://byarms.com/opengraph-image",
+      "twitter_card": "summary_large_image",
+      "robots": "index, follow",
+      "json_ld_blocks": 2,
+      "image_alt_missing": 0,
+      "html_bytes": 59437,
+      "x_robots_tag": null
+    },
+    "/a-propos": {
+      "status": 200,
+      "final_path": "/a-propos",
+      "title": "À propos de ByARMS : société, fondateur et méthode | ByARMS",
+      "description": "ByARMS est la marque d’ARMS INTERNATIONAL LTD, fondée par Jonathan ARMS. Équipe francophone à Madagascar, production à distance et ingénierie augmentée par ADA.",
+      "canonical": [
+        "https://byarms.com/a-propos"
+      ],
+      "h1": [
+        "ByARMS : un partenaire de réalisation technique."
+      ],
+      "lang": "fr",
+      "og_title": "ByARMS : qui réalise vos projets ?",
+      "og_image": "https://byarms.com/opengraph-image",
+      "twitter_card": "summary_large_image",
+      "robots": "index, follow",
+      "json_ld_blocks": 2,
+      "image_alt_missing": 0,
+      "html_bytes": 37522,
+      "x_robots_tag": null
+    },
+    "/guides/audit-application-ia-lovable-bolt": {
+      "status": 200,
+      "final_path": "/guides/audit-application-ia-lovable-bolt",
+      "title": "Auditer une application créée avec l’IA : que vérifier avant le lancement ? | ByARMS",
+      "description": "Application Lovable, Bolt ou code assisté par IA : périmètre d’audit, contrôles d’accès, preuves attendues et priorisation des corrections avant lancement.",
+      "canonical": [
+        "https://byarms.com/guides/audit-application-ia-lovable-bolt"
+      ],
+      "h1": [
+        "Auditer une application créée avec l’IA : que vérifier avant le lancement ?"
+      ],
+      "lang": "fr",
+      "og_title": "Auditer une application créée avec l’IA : que vérifier avant le lancement ?",
+      "og_image": "https://byarms.com/opengraph-image",
+      "twitter_card": "summary_large_image",
+      "robots": "index, follow",
+      "json_ld_blocks": 2,
+      "image_alt_missing": 0,
+      "html_bytes": 53166,
+      "x_robots_tag": null
+    },
+    "/guides/automatisation-ia-processus-metier": {
+      "status": 200,
+      "final_path": "/guides/automatisation-ia-processus-metier",
+      "title": "Automatisation IA : comment choisir un premier processus métier ? | ByARMS",
+      "description": "Choisissez un premier projet d’automatisation IA : données, exceptions, mesure de départ, coûts et critères de validation. Grille de cadrage pour les PME.",
+      "canonical": [
+        "https://byarms.com/guides/automatisation-ia-processus-metier"
+      ],
+      "h1": [
+        "Automatisation IA : comment choisir un premier processus métier ?"
+      ],
+      "lang": "fr",
+      "og_title": "Automatisation IA : comment choisir un premier processus métier ?",
+      "og_image": "https://byarms.com/opengraph-image",
+      "twitter_card": "summary_large_image",
+      "robots": "index, follow",
+      "json_ld_blocks": 2,
+      "image_alt_missing": 0,
+      "html_bytes": 51338,
+      "x_robots_tag": null
+    },
+    "/guides/developpement-forfait-ou-abonnement": {
+      "status": 200,
+      "final_path": "/guides/developpement-forfait-ou-abonnement",
+      "title": "Développement au forfait ou par abonnement : comment choisir ? | ByARMS",
+      "description": "Projet SaaS à créer ou produit à faire évoluer : comparez forfait et abonnement, périmètre, budget, livraison et propriété des livrables.",
+      "canonical": [
+        "https://byarms.com/guides/developpement-forfait-ou-abonnement"
+      ],
+      "h1": [
+        "Développement au forfait ou par abonnement : comment choisir ?"
+      ],
+      "lang": "fr",
+      "og_title": "Développement au forfait ou par abonnement : comment choisir ?",
+      "og_image": "https://byarms.com/opengraph-image",
+      "twitter_card": "summary_large_image",
+      "robots": "index, follow",
+      "json_ld_blocks": 2,
+      "image_alt_missing": 0,
+      "html_bytes": 51322,
+      "x_robots_tag": null
+    },
+    "/ada": {
+      "status": 200,
+      "final_path": "/ada",
+      "title": "ADA, AI Engineering OS : notre ingénierie IA | ByARMS",
+      "description": "ADA encadre Claude Code et Codex : mémoire projet, agents spécialisés, permissions et supervision humaine. Notre outil de livraison.",
+      "canonical": [
+        "https://byarms.com/ada"
+      ],
+      "h1": [
+        "ADA. Un AI Engineering OS. Deux moteurs. Une direction humaine."
+      ],
+      "lang": "fr",
+      "og_title": "ADA, AI Engineering OS multi-engine",
+      "og_image": "https://byarms.com/opengraph-image",
+      "twitter_card": "summary_large_image",
+      "robots": "index, follow",
+      "json_ld_blocks": 2,
+      "image_alt_missing": 0,
+      "html_bytes": 43176,
+      "x_robots_tag": null
+    },
+    "/confiance": {
+      "status": 200,
+      "final_path": "/confiance",
+      "title": "Nos engagements : code, données, responsabilité | ByARMS",
+      "description": "Propriété du code, traçabilité des décisions, traitement des données et responsabilité humaine : le cadre de chaque projet ByARMS.",
+      "canonical": [
+        "https://byarms.com/confiance"
+      ],
+      "h1": [
+        "La confiance se construit dans les détails."
+      ],
+      "lang": "fr",
+      "og_title": "Nos engagements : code, données, responsabilité",
+      "og_image": "https://byarms.com/opengraph-image",
+      "twitter_card": "summary_large_image",
+      "robots": "index, follow",
+      "json_ld_blocks": 2,
+      "image_alt_missing": 0,
+      "html_bytes": 46268,
+      "x_robots_tag": null
+    },
+    "/diagnostic": {
+      "status": 200,
+      "final_path": "/diagnostic",
+      "title": "Parler de votre projet Build, AI ou Care | ByARMS",
+      "description": "Présentez votre besoin à ByARMS : création SaaS, automatisation IA ou audit d’application. Budget facultatif, premier échange sans engagement.",
+      "canonical": [
+        "https://byarms.com/diagnostic"
+      ],
+      "h1": [
+        "Votre contexte. Nos premières questions."
+      ],
+      "lang": "fr",
+      "og_title": "Parlons de votre projet — ByARMS",
+      "og_image": "https://byarms.com/opengraph-image",
+      "twitter_card": "summary_large_image",
+      "robots": "index, follow",
+      "json_ld_blocks": 2,
+      "image_alt_missing": 0,
+      "html_bytes": 31163,
+      "x_robots_tag": null
+    },
+    "/realisations": {
+      "status": 200,
+      "final_path": "/realisations",
+      "title": "Réalisations et produits ByARMS | ByARMS",
+      "description": "ADA, Odysseus, ImmoVision : les produits construits par ByARMS avec sa propre méthode. Contexte, périmètre, stack et ce qu’ils enseignent sur notre façon de livrer.",
+      "canonical": [
+        "https://byarms.com/realisations"
+      ],
+      "h1": [
+        "Ce que nous construisons avec notre propre méthode."
+      ],
+      "lang": "fr",
+      "og_title": "Réalisations et produits ByARMS",
+      "og_image": "https://byarms.com/opengraph-image",
+      "twitter_card": "summary_large_image",
+      "robots": "index, follow",
+      "json_ld_blocks": 2,
+      "image_alt_missing": 0,
+      "html_bytes": 41597,
+      "x_robots_tag": null
+    },
+    "/cas-usage": {
+      "status": 200,
+      "final_path": "/cas-usage",
+      "title": "Cas d’usage AI : processus automatisables | ByARMS",
+      "description": "Factures fournisseurs, emails clients, reporting : trois exemples de processus automatisables, ce qui reste validé par un humain et comment mesurer le gain.",
+      "canonical": [
+        "https://byarms.com/cas-usage"
+      ],
+      "h1": [
+        "Quels processus se prêtent à l’automatisation par IA ?"
+      ],
+      "lang": "fr",
+      "og_title": "Cas d’usage AI",
+      "og_image": "https://byarms.com/opengraph-image",
+      "twitter_card": "summary_large_image",
+      "robots": "index, follow",
+      "json_ld_blocks": 2,
+      "image_alt_missing": 0,
+      "html_bytes": 35002,
+      "x_robots_tag": null
+    },
+    "/cas-usage/traitement-factures-fournisseurs": {
+      "status": 200,
+      "final_path": "/cas-usage/traitement-factures-fournisseurs",
+      "title": "Automatiser le traitement des factures fournisseurs avec l’IA | ByARMS",
+      "description": "Lecture des factures, rapprochement avec les commandes, saisie dans l’ERP et validation humaine des exceptions : ce qu’un système IA automatise et comment mesurer le gain.",
+      "canonical": [
+        "https://byarms.com/cas-usage/traitement-factures-fournisseurs"
+      ],
+      "h1": [
+        "Automatiser le traitement des factures fournisseurs avec l’IA"
+      ],
+      "lang": "fr",
+      "og_title": "Automatiser le traitement des factures fournisseurs avec l’IA",
+      "og_image": "https://byarms.com/opengraph-image",
+      "twitter_card": "summary_large_image",
+      "robots": "index, follow",
+      "json_ld_blocks": 2,
+      "image_alt_missing": 0,
+      "html_bytes": 42409,
+      "x_robots_tag": null
+    },
+    "/cas-usage/tri-et-reponse-emails-clients": {
+      "status": 200,
+      "final_path": "/cas-usage/tri-et-reponse-emails-clients",
+      "title": "Trier et préparer les réponses aux emails clients avec l’IA | ByARMS",
+      "description": "Classement des demandes entrantes, extraction des informations, brouillons de réponse et transfert aux bonnes personnes, avec validation humaine avant envoi.",
+      "canonical": [
+        "https://byarms.com/cas-usage/tri-et-reponse-emails-clients"
+      ],
+      "h1": [
+        "Trier et préparer les réponses aux emails clients avec l’IA"
+      ],
+      "lang": "fr",
+      "og_title": "Trier et préparer les réponses aux emails clients avec l’IA",
+      "og_image": "https://byarms.com/opengraph-image",
+      "twitter_card": "summary_large_image",
+      "robots": "index, follow",
+      "json_ld_blocks": 2,
+      "image_alt_missing": 0,
+      "html_bytes": 41658,
+      "x_robots_tag": null
+    },
+    "/cas-usage/reporting-operationnel-automatise": {
+      "status": 200,
+      "final_path": "/cas-usage/reporting-operationnel-automatise",
+      "title": "Automatiser le reporting opérationnel avec l’IA | ByARMS",
+      "description": "Collecte des données dans plusieurs outils, consolidation, rédaction du commentaire et diffusion du rapport, avec contrôle humain des chiffres et des conclusions.",
+      "canonical": [
+        "https://byarms.com/cas-usage/reporting-operationnel-automatise"
+      ],
+      "h1": [
+        "Automatiser le reporting opérationnel avec l’IA"
+      ],
+      "lang": "fr",
+      "og_title": "Automatiser le reporting opérationnel avec l’IA",
+      "og_image": "https://byarms.com/opengraph-image",
+      "twitter_card": "summary_large_image",
+      "robots": "index, follow",
+      "json_ld_blocks": 2,
+      "image_alt_missing": 0,
+      "html_bytes": 41267,
+      "x_robots_tag": null
+    },
+    "/guides": {
+      "status": 200,
+      "final_path": "/guides",
+      "title": "Guides : SaaS, automatisation IA et audit d’applications | ByARMS",
+      "description": "Guides ByARMS : coût d’un MVP SaaS, forfait ou abonnement, choix d’un processus à automatiser et audit d’applications créées avec l’IA.",
+      "canonical": [
+        "https://byarms.com/guides"
+      ],
+      "h1": [
+        "Décider avant d’engager un budget."
+      ],
+      "lang": "fr",
+      "og_title": "Guides ByARMS",
+      "og_image": "https://byarms.com/opengraph-image",
+      "twitter_card": "summary_large_image",
+      "robots": "index, follow",
+      "json_ld_blocks": 2,
+      "image_alt_missing": 0,
+      "html_bytes": 32622,
+      "x_robots_tag": null
+    },
+    "/guides/combien-coute-un-mvp-saas": {
+      "status": 200,
+      "final_path": "/guides/combien-coute-un-mvp-saas",
+      "title": "Combien coûte un MVP SaaS ? Fourchettes et critères | ByARMS",
+      "description": "Freelance, agence, studio au forfait ou équipe interne : fourchettes de coût d’un MVP SaaS, ce qui fait varier le prix et ce qu’il faut exiger dans un devis.",
+      "canonical": [
+        "https://byarms.com/guides/combien-coute-un-mvp-saas"
+      ],
+      "h1": [
+        "Combien coûte un MVP SaaS ?"
+      ],
+      "lang": "fr",
+      "og_title": "Combien coûte un MVP SaaS ?",
+      "og_image": "https://byarms.com/opengraph-image",
+      "twitter_card": "summary_large_image",
+      "robots": "index, follow",
+      "json_ld_blocks": 2,
+      "image_alt_missing": 0,
+      "html_bytes": 46404,
+      "x_robots_tag": null
+    },
+    "/guides/ai-engineering-os": {
+      "status": 200,
+      "final_path": "/guides/ai-engineering-os",
+      "title": "Qu’est-ce qu’un AI Engineering OS ? Définition et critères | ByARMS",
+      "description": "Un AI Engineering OS organise le travail des assistants de code IA : moteurs, mémoire projet, agents, permissions, supervision. Définition, différence avec un copilote et questions à poser à un prestataire.",
+      "canonical": [
+        "https://byarms.com/guides/ai-engineering-os"
+      ],
+      "h1": [
+        "Qu’est-ce qu’un AI Engineering OS ?"
+      ],
+      "lang": "fr",
+      "og_title": "Qu’est-ce qu’un AI Engineering OS ?",
+      "og_image": "https://byarms.com/opengraph-image",
+      "twitter_card": "summary_large_image",
+      "robots": "index, follow",
+      "json_ld_blocks": 2,
+      "image_alt_missing": 0,
+      "html_bytes": 45219,
+      "x_robots_tag": null
+    },
+    "/mentions-legales": {
+      "status": 200,
+      "final_path": "/mentions-legales",
+      "title": "Mentions légales | ByARMS",
+      "description": "Mentions légales de ByARMS, marque d’ARMS INTERNATIONAL LTD : éditeur, contact, hébergement.",
+      "canonical": [
+        "https://byarms.com/mentions-legales"
+      ],
+      "h1": [
+        "Informations légales"
+      ],
+      "lang": "fr",
+      "og_title": "ByARMS — Vos ambitions numériques. Notre responsabilité technique.",
+      "og_image": "https://byarms.com/opengraph-image?7d08379d99f52e8a",
+      "twitter_card": "summary_large_image",
+      "robots": "index, follow",
+      "json_ld_blocks": 2,
+      "image_alt_missing": 0,
+      "html_bytes": 27881,
+      "x_robots_tag": null
+    },
+    "/confidentialite": {
+      "status": 200,
+      "final_path": "/confidentialite",
+      "title": "Politique de confidentialité | ByARMS",
+      "description": "Comment ByARMS utilise les données de votre demande de diagnostic : finalités, droits RGPD, services externes.",
+      "canonical": [
+        "https://byarms.com/confidentialite"
+      ],
+      "h1": [
+        "Confidentialité"
+      ],
+      "lang": "fr",
+      "og_title": "ByARMS — Vos ambitions numériques. Notre responsabilité technique.",
+      "og_image": "https://byarms.com/opengraph-image?7d08379d99f52e8a",
+      "twitter_card": "summary_large_image",
+      "robots": "index, follow",
+      "json_ld_blocks": 2,
+      "image_alt_missing": 0,
+      "html_bytes": 29049,
+      "x_robots_tag": null
+    }
+  },
+  "robots": {
+    "status": 200,
+    "content": "User-Agent: Googlebot\nUser-Agent: bingbot\nUser-Agent: OAI-SearchBot\nUser-Agent: Claude-SearchBot\nUser-Agent: Claude-User\nUser-Agent: ChatGPT-User\nAllow: /\nDisallow: /admin\nDisallow: /api\nDisallow: /onboarding\n\nUser-Agent: Google-Extended\nUser-Agent: GPTBot\nUser-Agent: ClaudeBot\nAllow: /\nDisallow: /admin\nDisallow: /api\nDisallow: /onboarding\n\nUser-Agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api\nDisallow: /onboarding\n\nHost: https://byarms.com\nSitemap: https://byarms.com/sitemap.xml\n"
+  },
+  "errors": [],
+  "limits": "Simulated agents only; no proof of actual crawl, indexation or LLM citation. No Search Console, Bing account or field performance data. Not a full accessibility audit.",
+  "bots_simulated": [
+    {
+      "agent": "Googlebot",
+      "status": 200,
+      "content_in_initial_html": true,
+      "metadata_in_head": true
+    },
+    {
+      "agent": "bingbot",
+      "status": 200,
+      "content_in_initial_html": true,
+      "metadata_in_head": true
+    },
+    {
+      "agent": "OAI-SearchBot",
+      "status": 200,
+      "content_in_initial_html": true,
+      "metadata_in_head": true
+    },
+    {
+      "agent": "Claude-SearchBot",
+      "status": 200,
+      "content_in_initial_html": true,
+      "metadata_in_head": true
+    },
+    {
+      "agent": "Claude-User",
+      "status": 200,
+      "content_in_initial_html": true,
+      "metadata_in_head": true
+    },
+    {
+      "agent": "ChatGPT-User",
+      "status": 200,
+      "content_in_initial_html": true,
+      "metadata_in_head": true
+    }
+  ],
+  "llms_catalogue_links": 20,
+  "guides_checked": 5,
+  "host_checks": []
+}

@@ -1,5 +1,5 @@
 import { ADA_DOCS_URL, SITE_COMPANY_NUMBER, SITE_DESCRIPTION, SITE_LEGAL_NAME, SITE_NAME, SITE_URL, absoluteUrl } from './site'
-import { category, type CategoryId } from './content/offers'
+import { CATEGORIES, category, type CategoryId } from './content/offers'
 
 export type JsonLdValue = string | number | boolean | null | JsonLdObject | JsonLdValue[]
 export interface JsonLdObject {
@@ -24,7 +24,9 @@ const organization: JsonLdObject = {
   logo: { '@type': 'ImageObject', url: absoluteUrl('/byarms-logo.png') },
   description: SITE_DESCRIPTION,
   founder: { '@id': PERSON_ID },
-  knowsAbout: ['Développement de produits logiciels', 'Automatisation par IA', 'AI engineering', 'Claude Code', 'Codex'],
+  sameAs: ['https://www.linkedin.com/company/byarms/'],
+  subjectOf: { '@type': 'AboutPage', '@id': `${SITE_URL}/a-propos#page`, url: absoluteUrl('/a-propos') },
+  knowsAbout: ['Développement de produits logiciels', 'Automatisation par IA', 'Audit d’applications créées avec l’IA', 'AI engineering', 'Claude Code', 'Codex'],
   brand: { '@type': 'Brand', name: 'ADA', url: `${SITE_URL}/ada` },
 }
 
@@ -35,7 +37,7 @@ const founder: JsonLdObject = {
   jobTitle: 'CEO et fondateur',
   image: absoluteUrl('/jonathan-arms.jpg'),
   worksFor: { '@id': ORG_ID },
-  url: SITE_URL,
+  url: absoluteUrl('/a-propos#jonathan-arms'),
   sameAs: ['https://www.linkedin.com/in/jonathan-arms-senior'],
 }
 
@@ -67,7 +69,39 @@ export function breadcrumbGraph(items: Array<{ name: string; path: string }>): J
 }
 
 export function pageGraph(items: Array<{ name: string; path: string }>): JsonLdGraph {
-  return { '@context': 'https://schema.org', '@graph': [breadcrumbGraph(items)] }
+  const current = items[items.length - 1]
+  return { '@context': 'https://schema.org', '@graph': [
+    breadcrumbGraph(items),
+    { '@type': 'WebPage', '@id': `${absoluteUrl(current.path)}#page`, url: absoluteUrl(current.path), name: current.name,
+      inLanguage: 'fr-FR', isPartOf: { '@id': WEBSITE_ID }, publisher: { '@id': ORG_ID } },
+  ] }
+}
+
+export function articleGraph({ title, description, slug, updated, published, citations = [] }: {
+  title: string; description: string; slug: string; updated: string; published?: string; citations?: string[]
+}): JsonLdGraph {
+  const path = `/guides/${slug}`
+  return { '@context': 'https://schema.org', '@graph': [
+    breadcrumbGraph([{ name: 'Guides', path: '/guides' }, { name: title, path }]),
+    { '@type': 'Article', '@id': `${absoluteUrl(path)}#article`, url: absoluteUrl(path), headline: title,
+      description, inLanguage: 'fr-FR', dateModified: updated, ...(published ? { datePublished: published } : {}),
+      author: { '@id': ORG_ID }, publisher: { '@id': ORG_ID },
+      image: absoluteUrl('/opengraph-image'), citation: citations,
+      mainEntityOfPage: { '@type': 'WebPage', '@id': absoluteUrl(path) }, isPartOf: { '@id': WEBSITE_ID },
+    },
+  ] }
+}
+
+export const aboutGraph: JsonLdGraph = {
+  '@context': 'https://schema.org', '@graph': [
+    breadcrumbGraph([{ name: 'À propos de ByARMS', path: '/a-propos' }]),
+    { '@type': 'AboutPage', '@id': `${SITE_URL}/a-propos#page`, url: absoluteUrl('/a-propos'),
+      name: 'ByARMS, ARMS INTERNATIONAL LTD et Jonathan ARMS', inLanguage: 'fr-FR',
+      mainEntity: { '@id': ORG_ID }, about: [{ '@id': ORG_ID }, { '@id': PERSON_ID }], isPartOf: { '@id': WEBSITE_ID } },
+    { '@type': 'ItemList', name: 'Les catégories d’offres ByARMS', itemListElement: CATEGORIES.map((c, i) => ({
+      '@type': 'ListItem', position: i + 1, name: `ByARMS ${c.name}`, url: absoluteUrl(c.path),
+    })) },
+  ],
 }
 
 /** Schema uses the same catalogue as the visible page; ranges are indicative. */

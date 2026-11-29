@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     description: 'Build, AI et Care : créer vos produits, intégrer l’IA et fiabiliser vos applications avec une réalisation technique responsable.',
   },
   twitter: { card: 'summary_large_image', images: '/opengraph-image' },
-  robots: { index: true, follow: true },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large' } },
 }
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return <html lang="fr"><body><JsonLd data={siteGraph} />{children}</body></html>

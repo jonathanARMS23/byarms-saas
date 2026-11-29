@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Shell, Intro, CTA, BottomCTA } from '@/components/Marketing'
 import { JsonLd } from '@/components/JsonLd'
-import { pageGraph } from '@/lib/schema'
+import { EditorialNote } from '@/components/EditorialNote'
+import { articleGraph } from '@/lib/schema'
 
 export const metadata: Metadata = {
   title: 'Qu’est-ce qu’un AI Engineering OS ? Définition et critères',
@@ -21,23 +22,23 @@ const COMPONENTS: Array<[string, string, string]> = [
 
 export default function Page() {
   return <Shell>
-    <JsonLd data={pageGraph([{ name: 'Guides', path: '/guides' }, { name: 'Qu’est-ce qu’un AI Engineering OS ?', path: '/guides/ai-engineering-os' }])} />
+    <JsonLd data={articleGraph({ title: 'Qu’est-ce qu’un AI Engineering OS ?', description: 'Le cadre de production ByARMS : moteurs, contexte, permissions et validation humaine.', slug: 'ai-engineering-os', updated: '2026-11-29', citations: ['https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions'] })} />
     <Intro eyebrow="Guides / AI engineering" title="Qu’est-ce qu’un AI Engineering OS ?" text="Les assistants de code IA écrivent vite. La question, pour une entreprise qui confie un projet, est de savoir qui organise ce travail, qui le limite et qui le valide. C’est le rôle d’un AI Engineering OS." />
-    <section className="m-section" style={{paddingTop:0}}><p className="m-brief"><strong>Définition.</strong> Un AI Engineering OS est un système d’ingénierie logicielle qui organise le travail d’un ou plusieurs assistants de code IA : il leur fournit le contexte du projet, répartit les tâches entre des agents spécialisés, limite ce qu’ils peuvent faire par des permissions, et garde la trace de chaque exécution pour qu’une personne valide le résultat. ADA, l’AI Engineering OS de ByARMS, en est un exemple.</p></section>
+    <section className="m-section" style={{paddingTop:0}}><EditorialNote updated="2026-11-29" /><p className="m-brief"><strong>Définition dans ce guide.</strong> Chez ByARMS, l’expression AI Engineering OS désigne un système d’ingénierie logicielle qui organise le travail d’un ou plusieurs assistants de code IA : il leur fournit le contexte du projet, répartit les tâches entre des agents spécialisés, limite ce qu’ils peuvent faire par des permissions, et garde la trace de chaque exécution pour qu’une personne valide le résultat. ADA est notre mise en œuvre de ce cadre. Cette expression décrit notre approche ; elle ne désigne pas une norme ou une certification.</p></section>
     <section className="m-section m-detail-grid" style={{paddingTop:0}}>
       <div>
         <p className="m-eyebrow">La différence</p>
         <h2>AI Engineering OS et copilote de code : ce qui change</h2>
-        <p>Un copilote de code, comme un assistant intégré à l’éditeur, propose des lignes ou des fonctions à un développeur qui les accepte ou non. Il agit dans une session, sans mémoire du projet et sans règle d’intervention au-delà de ce que le développeur fait lui-même.</p>
-        <p>Un AI Engineering OS se place au-dessus : il peut faire travailler plusieurs moteurs, leur donner des rôles, les faire enchaîner des étapes, par exemple écrire les tests avant le code, puis vérifier que le résultat respecte les règles du projet avant qu’une personne le relise. Il transforme une aide à la frappe en une chaîne de production encadrée.</p>
+        <p>Un assistant de code peut proposer des modifications et, selon ses fonctionnalités et sa configuration, utiliser des instructions de projet ou exécuter des tâches avec des outils. Il serait inexact de supposer que tous les copilotes sont limités à une suggestion sans contexte. La documentation GitHub décrit par exemple des instructions propres au dépôt pour Copilot.</p>
+        <p>Notre approche ADA organise ces capacités à l’échelle du travail à réaliser : moteurs autorisés, contexte du projet, répartition des tâches, limites d’intervention et validations. La différence à examiner est le cadre effectivement appliqué et vérifiable, pas une exclusivité sur une fonctionnalité. Les contrôles adaptés sont définis selon la mission.</p>
         <ul className="m-list">
-          <li>Copilote : une suggestion à la fois, dans un fichier, pour un développeur.</li>
+          <li>Assistant de code : vérifier les capacités disponibles, les instructions et les permissions configurées.</li>
           <li>AI Engineering OS : des tâches réparties entre agents, avec contexte, limites et traçabilité, pour une équipe.</li>
           <li>Dans les deux cas, la responsabilité du résultat reste humaine. L’OS rend cette responsabilité tenable à l’échelle d’un projet.</li>
         </ul>
         <p className="m-eyebrow" style={{marginTop:36}}>Ce que cela signifie pour un client</p>
         <h2>Pourquoi cela compte quand vous confiez un projet</h2>
-        <p>Pour un client, l’enjeu n’est pas l’outil mais ses conséquences : un code cohérent avec le reste du projet, des modifications limitées à ce qui a été demandé, des données qui ne partent pas chez un fournisseur non autorisé, et une revue humaine avant chaque livraison. Un prestataire qui développe avec l’IA sans ce cadre livre plus vite, mais vous fait porter le risque.</p>
+        <p>Pour un client, l’enjeu n’est pas l’outil mais ses conséquences : un code cohérent avec le reste du projet, des modifications limitées à ce qui a été demandé, des données qui ne partent pas chez un fournisseur non autorisé, et une revue humaine avant chaque livraison. Un prestataire doit pouvoir expliquer comment il maîtrise ces points, quels que soient les outils employés.</p>
         <p>ByARMS applique ce cadre à <Link href="/product-launch">Build</Link>, <Link href="/ai-operations">AI</Link> et <Link href="/care">Care</Link>, et le décrit dans <Link href="/confiance">ses engagements sur le code, les données et la responsabilité</Link>.</p>
       </div>
       <aside className="m-panel">
@@ -54,7 +55,7 @@ export default function Page() {
       </aside>
     </section>
     <section className="m-section" style={{paddingTop:0}}>
-      <div className="m-section-head"><div><p className="m-eyebrow">Les composants</p><h2>Les cinq composants d’un AI Engineering OS</h2></div><p>Un système complet réunit ces cinq couches. Un outil qui n’en couvre qu’une est un copilote ou un script, pas un OS.</p></div>
+      <div className="m-section-head"><div><p className="m-eyebrow">Les composants</p><h2>Les cinq composants d’un AI Engineering OS</h2></div><p>Cinq dimensions pour examiner un cadre de production. Cette grille est notre méthode de présentation, pas une certification indépendante.</p></div>
       <div className="m-steps" style={{gridTemplateColumns:'repeat(auto-fit,minmax(220px,1fr))'}}>{COMPONENTS.map(([n,t,d]) => <article key={n}><span>{n}</span><h3>{t}</h3><p>{d}</p></article>)}</div>
     </section>
     <section className="m-section" style={{paddingTop:0}}>
@@ -66,6 +67,7 @@ export default function Page() {
         <CTA />
       </div>
     </section>
+    <section className="m-section" style={{paddingTop:0}}><h2>Source et portée</h2><p>La <a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions">documentation GitHub sur les instructions de dépôt</a> illustre pourquoi les assistants ne doivent pas être réduits à une autocomplétion sans contexte. Les descriptions d’ADA présentent notre système et nos choix, sans prétendre établir une comparaison exhaustive de tous les outils.</p></section>
     <BottomCTA />
   </Shell>
 }

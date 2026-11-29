@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { Shell, Intro, CTA, Offers } from './Marketing'
 import { JsonLd } from './JsonLd'
 import { category, type CategoryId } from '@/lib/content/offers'
+import { NEW_GUIDES } from '@/lib/content/guides'
 import { offerGraph } from '@/lib/schema'
 
 export function OfferPage({ id }: { id: CategoryId }) {
@@ -32,6 +33,7 @@ export function OfferPage({ id }: { id: CategoryId }) {
     <section className="m-section" style={{ paddingTop: 0 }}><div className="m-panel"><p className="m-eyebrow">Responsabilités et garanties</p><h2>Le contrat fixe le cadre. Nous portons la réalisation.</h2><p style={{ marginTop: 24 }}>{c.commitments}</p><p>Vous fournissez les accès et droits nécessaires, choisissez les priorités métier et validez les critères convenus. Les changements de périmètre sont documentés et soumis à votre accord avant réalisation.</p><p>Les droits sur les livrables, la confidentialité, les fournisseurs autorisés et les modalités de transfert sont précisés au contrat. ADA et les composants préexistants ne sont pas automatiquement transférés.</p><Link className="m-text-link" href="/confiance">Code, données, réception et garanties en détail</Link></div></section>
     <section className="m-section" style={{ paddingTop: 0 }}><h2>Vos questions sur {c.name}</h2><div className="m-faq">{c.faq.map(({ q, a }) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></section>
     <section className="m-closing"><p className="m-eyebrow">Un premier échange, sans engagement</p><h2>{id === 'build' ? 'Votre vision mérite une réalisation solide.' : id === 'ai' ? 'Partons d’un problème métier concret.' : 'Faites le point sur votre application.'}</h2><CTA href={`/diagnostic?offre=${id}`}>{c.plans[0].cta}</CTA><p>Démonstrations, références et présentations techniques sur demande. Aucune démonstration obligatoire.</p></section>
+    <section className="m-section" style={{ paddingTop: 0 }}><h2>Préparer votre décision</h2><ul className="m-list">{NEW_GUIDES.filter(g => g.category === id).map(g => <li key={g.slug}><Link href={`/guides/${g.slug}`}>{g.title}</Link></li>)}</ul></section>
     <Offers exclude={id} />
   </Shell>
 }

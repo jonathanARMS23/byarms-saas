@@ -1,0 +1,44 @@
+[
+  {
+    "agent": "Googlebot",
+    "status": 200,
+    "care": true,
+    "h1": true,
+    "head_metadata": true
+  },
+  {
+    "agent": "bingbot",
+    "status": 200,
+    "care": true,
+    "h1": true,
+    "head_metadata": true
+  },
+  {
+    "agent": "OAI-SearchBot",
+    "status": 200,
+    "care": true,
+    "h1": true,
+    "head_metadata": true
+  },
+  {
+    "agent": "Claude-SearchBot",
+    "status": 200,
+    "care": true,
+    "h1": true,
+    "head_metadata": true
+  },
+  {
+    "agent": "Claude-User",
+    "status": 200,
+    "care": true,
+    "h1": true,
+    "head_metadata": true
+  },
+  {
+    "agent": "ChatGPT-User",
+    "status": 200,
+    "care": true,
+    "h1": true,
+    "head_metadata": true
+  }
+]

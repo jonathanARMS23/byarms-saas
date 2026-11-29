@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next'
+import { NEW_GUIDES } from '@/lib/content/guides'
 import { absoluteUrl } from '@/lib/site'
 
 const PAGES: Array<{ path: string; priority: number; changeFrequency: 'weekly' | 'monthly' | 'yearly' }> = [
@@ -7,6 +8,8 @@ const PAGES: Array<{ path: string; priority: number; changeFrequency: 'weekly' |
   { path: '/ai-operations', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/offres', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/care', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/a-propos', priority: 0.7, changeFrequency: 'monthly' },
+  ...NEW_GUIDES.map(g => ({ path: `/guides/${g.slug}`, priority: 0.7, changeFrequency: 'monthly' as const })),
   { path: '/ada', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/confiance', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/diagnostic', priority: 0.7, changeFrequency: 'monthly' },
@@ -27,5 +30,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: absoluteUrl(path),
     changeFrequency,
     priority,
+    ...(NEW_GUIDES.find(g => `/guides/${g.slug}` === path) ? { lastModified: NEW_GUIDES.find(g => `/guides/${g.slug}` === path)!.updated } : {}),
   }))
 }

@@ -1,3 +1,5 @@
+> Archive du diagnostic d’octobre 2026, pas un état actuel. Voir [l’audit SEO et recherche IA du 29 novembre 2026](../2026-11-29/README.md). Les scores, tarifs, hypothèses et recommandations ci-dessous ne doivent pas être repris comme résultats actuels.
+
 # Audit GEO / Agent readiness — byarms.com (2026-10-05)
 
 ## Score AI Search Readiness : 34/100
