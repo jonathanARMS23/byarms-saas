@@ -1,12 +1,17 @@
-export const qualificationVersion = '2026-09-v1'
+export const qualificationVersion = '2026-11-build-ai-care-v1'
+// Legacy values remain accepted for forms already open during the release.
 export const choices = {
-  offer: ['product', 'ai', 'unsure'], size: ['small', '20-250', 'large', 'funded'], budget: ['under15', '15-25', '25-50', '50plus', 'unknown'], timing: ['30', '90', 'later'], sponsor: ['yes', 'no'], readiness: ['ready', 'partial', 'unknown'],
+  offer: ['build', 'product', 'subscription', 'ai', 'care', 'unsure'],
+  size: ['unspecified', 'small', '20-250', 'large', 'funded'],
+  budget: ['1-3', '3-10', '10-35', '35plus', 'monthly', 'unknown', 'under15', '15-25', '25-50', '50plus'],
+  timing: ['unspecified', '30', '90', 'later'], sponsor: ['unspecified', 'yes', 'no'], readiness: ['unspecified', 'ready', 'partial', 'unknown'],
 } as const
 export type Answers = { offer: string; size: string; budget: string; timing: string; sponsor: string; readiness: string; problem: string }
+export const offerLabels: Record<string, string> = { build: 'Build', product: 'Build', subscription: 'Build Subscription', ai: 'AI', care: 'Care', unsure: 'Orientation' }
 export function qualify(a: Answers) {
-  const factors = [a.size==='20-250'||a.size==='funded'||a.size==='large', ['25-50','50plus'].includes(a.budget), a.timing==='30',a.sponsor==='yes',a.readiness==='ready']
-  const score=factors.filter(Boolean).length*2
-  const readyForMeeting = score >= 8 && a.offer !== 'unsure' && a.sponsor === 'yes' && ['25-50', '50plus'].includes(a.budget)
-  const route=a.budget==='under15' ? 'clarify' : readyForMeeting ? 'meeting' : 'blueprint'
-  return {score,route,version:qualificationVersion,factors}
+  // An orientation is not an eligibility decision or a budget promise.
+  // Every request is reviewed; low/unknown budgets and company size never exclude a lead.
+  const route = a.offer === 'unsure' ? 'clarify' : 'meeting'
+  const factors = [a.readiness === 'ready', a.sponsor === 'yes']
+  return { score: factors.filter(Boolean).length * 5, route, version: qualificationVersion, factors }
 }

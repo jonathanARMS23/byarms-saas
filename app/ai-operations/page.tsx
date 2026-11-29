@@ -1,12 +1,11 @@
 import type { Metadata } from 'next'
 import { OfferPage } from '@/components/OfferPage'
-import { JsonLd } from '@/components/JsonLd'
-import { offerGraph } from '@/lib/schema'
-
+import { category } from '@/lib/content/offers'
+const c = category('ai')
 export const metadata: Metadata = {
-  title: { absolute: 'AI Operations : automatisation IA au forfait | ByARMS' },
-  description: 'Automatisez un processus coûteux avec un agent IA relié à vos outils : 8 semaines, 29 900 € HT, validation humaine, gains mesurés.',
-  alternates: { canonical: '/ai-operations' },
-  openGraph: { url: '/ai-operations', images: '/opengraph-image', title: 'AI Operations : automatisation IA au forfait', description: 'Un système IA relié à vos outils, évalué sur une métrique convenue, livré en 8 semaines pour 29 900 € HT.' },
+  title: { absolute: c.seoTitle }, description: c.description,
+  alternates: { canonical: c.path },
+  openGraph: { url: c.path, images: '/opengraph-image', title: c.seoTitle, description: c.description },
+  twitter: { card: 'summary_large_image', title: c.seoTitle, description: c.description, images: '/opengraph-image' },
 }
-export default function Page() { return <><JsonLd data={offerGraph(true)} /><OfferPage ai/></> }
+export default function Page() { return <OfferPage id="ai" /> }

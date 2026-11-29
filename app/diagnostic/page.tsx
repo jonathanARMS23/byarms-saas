@@ -5,9 +5,22 @@ import { Diagnostic } from '@/components/Diagnostic'
 import { JsonLd } from '@/components/JsonLd'
 import { pageGraph } from '@/lib/schema'
 export const metadata: Metadata = {
-  title: 'Évaluer mon projet : orientation en 3 minutes',
-  description: 'Décrivez votre projet logiciel ou IA en 3 minutes : budget, priorités, échéance. Première orientation, réponse de l’équipe, sans engagement.',
+  title: 'Parler de votre projet Build, AI ou Care',
+  description: 'Présentez votre besoin à ByARMS : création SaaS, automatisation IA ou audit d’application. Budget facultatif, premier échange sans engagement.',
   alternates: { canonical: '/diagnostic' },
-  openGraph: { url: '/diagnostic', images: '/opengraph-image', title: 'Évaluer mon projet : orientation en 3 minutes' },
+  openGraph: { url: '/diagnostic', images: '/opengraph-image', title: 'Parlons de votre projet — ByARMS' },
 }
-export default async function Page({searchParams}:{searchParams:Promise<{offre?:string}>}) { const {offre}=await searchParams;return <Shell><JsonLd data={pageGraph([{ name: 'Évaluer mon projet', path: '/diagnostic' }])} /><Intro eyebrow="Un premier pas concret" title="Votre projet mérite un cadre clair." text="Trois minutes pour présenter votre enjeu, votre budget et vos priorités. Vous obtenez une première orientation, puis notre équipe examine votre demande. Sans engagement."/><section className="m-section" style={{paddingTop:25}}><Diagnostic initialOffer={offre}/></section><section className="m-section" style={{paddingTop:0}}><div className="m-section-head"><div><p className="m-eyebrow">Après l’envoi</p><h2>Ce qui se passe une fois votre demande envoyée</h2></div><p>Trois étapes, sans engagement de votre part.</p></div><div className="m-steps">{[['01','Une première orientation immédiate','À la fin du formulaire, une règle de qualification vous propose une orientation indicative : Product Launch, AI Operations ou un Blueprint de cadrage. Aucun modèle d’IA ne traite vos réponses.'],['02','Un examen par notre équipe','Votre demande est enregistrée et lue par l’équipe ByARMS, qui vous répond par email avec ses questions ou une proposition de cadrage.'],['03','Un rendez-vous si le projet est qualifié','Lorsque la demande est suffisamment précise, nous vous proposons un créneau d’échange pour préciser le périmètre et le budget avant toute proposition.']].map(([n,t,d])=><article key={n}><span>{n}</span><h3>{t}</h3><p>{d}</p></article>)}</div><div className="m-faq" style={{marginTop:32}}><details><summary>Cette demande m’engage-t-elle ?</summary><p>Non. Le diagnostic sert à orienter l’échange. Aucune proposition, aucun prix et aucun calendrier ne sont engagés avant un cadrage validé par écrit.</p></details><details><summary>Quels documents dois-je fournir ?</summary><p>Aucun. Le formulaire ne demande ni document ni donnée sensible. Si un cadrage nécessite des éléments, nous les listons ensemble après le premier échange.</p></details><details><summary>Qui lit ma demande et comment sont utilisées mes informations ?</summary><p>L’équipe ByARMS, pour examiner votre projet et vous recontacter. Les informations sont conservées dans notre outil de suivi commercial, comme décrit dans notre <Link href="/confidentialite">politique de confidentialité</Link>.</p></details></div></section></Shell> }
+export default async function Page({ searchParams }: { searchParams: Promise<{ offre?: string }> }) {
+  const { offre } = await searchParams
+  return <Shell><JsonLd data={pageGraph([{ name: 'Parler de mon projet', path: '/diagnostic' }])} />
+    <Intro eyebrow="Un premier pas concret" title="Votre contexte. Nos premières questions." text="Décrivez votre besoin en quelques lignes. Notre équipe examine votre demande et vous aide à préciser la prestation adaptée. Le budget peut être défini ensemble, sans engagement." />
+    <section className="m-section" style={{ paddingTop: 0 }}><Diagnostic key={offre ?? ''} initialOffer={offre} /></section>
+    <section className="m-section" style={{ paddingTop: 0 }}><div className="m-section-head"><div><p className="m-eyebrow">Après l’envoi</p><h2>Un échange avant toute proposition.</h2></div></div><div className="m-steps">
+      {[
+        ['Une demande lue par notre équipe', 'Nous examinons votre produit, votre processus ou votre application et les questions à clarifier. Aucun modèle IA ne traite ce formulaire.'],
+        ['Un périmètre à préciser ensemble', 'Nous vous recontactons avec nos questions ou une proposition d’échange. Vous pouvez réserver un créneau si vous le souhaitez.'],
+        ['Une proposition explicite', 'Les livrables, tarifs, critères de validation et conditions sont définis avant engagement. Démonstrations et références sont disponibles sur demande.'],
+      ].map(([title, text]) => <article key={title}><h3>{title}</h3><p>{text}</p></article>)}
+    </div><p className="m-note">Vous préférez écrire directement ? <a href="mailto:armsjonathan878@gmail.com">armsjonathan878@gmail.com</a>. Aucun document sensible n’est nécessaire à ce stade. <Link href="/confidentialite">Utilisation de vos informations</Link>.</p></section>
+  </Shell>
+}

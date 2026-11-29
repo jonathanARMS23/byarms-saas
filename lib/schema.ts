@@ -1,5 +1,5 @@
 import { ADA_DOCS_URL, SITE_COMPANY_NUMBER, SITE_DESCRIPTION, SITE_LEGAL_NAME, SITE_NAME, SITE_URL, absoluteUrl } from './site'
-import { offerFaq as offerFaqItems } from './content/faq'
+import { category, type CategoryId } from './content/offers'
 
 export type JsonLdValue = string | number | boolean | null | JsonLdObject | JsonLdValue[]
 export interface JsonLdObject {
@@ -70,56 +70,26 @@ export function pageGraph(items: Array<{ name: string; path: string }>): JsonLdG
   return { '@context': 'https://schema.org', '@graph': [breadcrumbGraph(items)] }
 }
 
-/** FAQ des pages d'offre, même source que le rendu visible (lib/content/faq.ts). */
-function offerFaq(ai: boolean): JsonLdObject {
-  return {
-    '@type': 'FAQPage',
-    mainEntity: offerFaqItems(ai).map(({ q, a }) => ({
-      '@type': 'Question',
-      name: q,
-      acceptedAnswer: { '@type': 'Answer', text: a },
-    })),
-  }
-}
-
-/** Graphe des pages d'offre (/product-launch, /ai-operations). Prix et durées tels qu'affichés sur la page. */
-export function offerGraph(ai: boolean): JsonLdGraph {
-  const path = ai ? '/ai-operations' : '/product-launch'
-  const name = ai ? 'AI Operations' : 'Product Launch'
-  const service: JsonLdObject = {
-    '@type': 'Service',
-    '@id': `${SITE_URL}${path}#service`,
-    name,
-    serviceType: ai ? 'Automatisation de processus par IA' : 'Développement de produit logiciel',
-    description: ai
-      ? 'Système IA relié à vos outils, évalué sur une métrique opérationnelle convenue, avec validation humaine. Livré au forfait en 8 semaines.'
-      : 'Conception et livraison d’une première version de produit logiciel utilisable, testée et prête à être exploitée. Livrée au forfait en 10 semaines.',
-    provider: { '@id': ORG_ID },
-    areaServed: 'FR',
-    availableLanguage: 'fr',
-    url: absoluteUrl(path),
-    offers: [
-      {
-        '@type': 'Offer',
-        name: `${name} au forfait`,
-        price: ai ? '29900' : '34900',
-        priceCurrency: 'EUR',
-        description: ai ? '8 semaines à partir du démarrage convenu, hors taxes.' : '10 semaines à partir du démarrage convenu, hors taxes.',
-        url: absoluteUrl(path),
-      },
-      {
-        '@type': 'Offer',
-        name: ai ? 'AI Opportunity Blueprint' : 'Product Blueprint',
-        price: '4900',
-        priceCurrency: 'EUR',
-        description: '10 jours de cadrage avant la réalisation, hors taxes.',
-        url: absoluteUrl(path),
-      },
-    ],
-  }
+/** Schema uses the same catalogue as the visible page; ranges are indicative. */
+export function offerGraph(id: CategoryId): JsonLdGraph {
+  const c = category(id)
   return {
     '@context': 'https://schema.org',
-    '@graph': [service, offerFaq(ai), breadcrumbGraph([{ name, path }])],
+    '@graph': [
+      breadcrumbGraph([{ name: 'Nos offres', path: '/offres' }, { name: c.name, path: c.path }]),
+      { '@type': 'Service', '@id': `${SITE_URL}${c.path}#service`, name: `ByARMS ${c.name}`,
+        serviceType: c.seoTitle.split(' — ')[0], description: c.result, url: absoluteUrl(c.path),
+        provider: { '@id': ORG_ID }, availableLanguage: 'fr',
+        offers: c.plans.map(p => ({
+          '@type': 'Offer', name: p.name, url: absoluteUrl(`${c.path}#${p.id}`), description: `${p.price}. ${p.note}`,
+          priceCurrency: 'EUR',
+          priceSpecification: { '@type': p.monthly ? 'UnitPriceSpecification' : 'PriceSpecification',
+            ...(p.monthly ? { price: p.min, unitText: 'mois' } : { minPrice: p.min, ...(p.max ? { maxPrice: p.max } : {}) }),
+            priceCurrency: 'EUR', valueAddedTaxIncluded: false },
+        })),
+      },
+      { '@type': 'FAQPage', mainEntity: c.faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+    ],
   }
 }
 

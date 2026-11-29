@@ -17,10 +17,10 @@ export const metadata: Metadata = {
     locale: 'fr_FR',
     url: '/',
     siteName: SITE_NAME,
-    title: 'ByARMS — Lancez votre produit. Transformez vos opérations.',
-    description: 'Product Launch et AI Operations : produits logiciels et systèmes IA livrés au forfait, appuyés par ADA, notre AI Engineering OS multi-engine.',
+    title: 'ByARMS — Vos ambitions numériques. Notre responsabilité technique.',
+    description: 'Build, AI et Care : créer vos produits, intégrer l’IA et fiabiliser vos applications avec une réalisation technique responsable.',
   },
-  twitter: { card: 'summary_large_image' },
+  twitter: { card: 'summary_large_image', images: '/opengraph-image' },
   robots: { index: true, follow: true },
 }
 export default function RootLayout({ children }: { children: React.ReactNode }) {

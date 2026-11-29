@@ -38,7 +38,7 @@ const PRODUCTS: Array<{ name: string; kind: string; status: string; context: str
     context: 'Projet de plateforme immobilière qui combine l’analyse par IA et la visualisation 3D des biens, pensée pour les professionnels de l’immobilier et leurs clients.',
     scope: ['Application web Next.js avec rendu 3D des biens', 'API NestJS et base de données Supabase avec règles d’accès par espace de travail', 'Fonctions d’analyse par IA sur les données des biens', 'Identité visuelle et parcours utilisateurs conçus avant le développement'],
     stack: 'Next.js 15, NestJS, Supabase, PostgreSQL.',
-    lesson: 'Le même cadrage que nos offres clients : un parcours prioritaire, une architecture explicite, puis des jalons démontrables. C’est le terrain d’essai de la méthode Product Launch.',
+    lesson: 'Le même cadrage que nos offres clients : un parcours prioritaire, une architecture explicite, puis des jalons démontrables. C’est le terrain d’essai de notre méthode de création produit.',
   },
 ]
 
@@ -73,7 +73,7 @@ export default function Page() {
         <p className="m-eyebrow">Cas clients</p>
         <h2>Les projets clients sont publiés avec l’accord des clients</h2>
         <p>Nous ne publions pas d’étude de cas sans l’autorisation écrite de l’entreprise concernée, et nous ne présentons pas d’exemple illustratif comme un résultat obtenu. Les projets que nous livrons suivent le cadre décrit sur la page <Link href="/confiance">nos engagements</Link> : périmètre cadré, démonstration hebdomadaire, validation par jalon, transfert du code.</p>
-        <p>Pour voir comment ces produits se traduisent en offre : <Link href="/product-launch">Product Launch</Link> pour un produit logiciel, <Link href="/ai-operations">AI Operations</Link> pour l’automatisation d’un processus, et <Link href="/cas-usage">les cas d’usage AI Operations</Link> pour des exemples de processus automatisables.</p>
+        <p>Pour voir comment ces produits se traduisent en offre : <Link href="/product-launch">Build</Link> pour un produit logiciel, <Link href="/ai-operations">AI</Link> pour l’automatisation d’un processus, et <Link href="/cas-usage">les cas d’usage AI</Link> pour des exemples de processus automatisables. Pour une application créée avec l’IA, <Link href="/care">Care</Link> propose audit et fiabilisation.</p>
         <CTA />
       </div>
     </section>

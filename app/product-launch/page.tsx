@@ -1,12 +1,11 @@
 import type { Metadata } from 'next'
 import { OfferPage } from '@/components/OfferPage'
-import { JsonLd } from '@/components/JsonLd'
-import { offerGraph } from '@/lib/schema'
-
+import { category } from '@/lib/content/offers'
+const c = category('build')
 export const metadata: Metadata = {
-  title: { absolute: 'Product Launch : développement produit au forfait | ByARMS' },
-  description: 'Lancez votre MVP SaaS ou outil métier en 10 semaines pour 34 900 € HT : conception, développement, tests, déploiement, code transféré.',
-  alternates: { canonical: '/product-launch' },
-  openGraph: { url: '/product-launch', images: '/opengraph-image', title: 'Product Launch : développement produit au forfait', description: 'Une première version utilisable, testée et prête à être exploitée, livrée en 10 semaines pour 34 900 € HT.' },
+  title: { absolute: c.seoTitle }, description: c.description,
+  alternates: { canonical: c.path },
+  openGraph: { url: c.path, images: '/opengraph-image', title: c.seoTitle, description: c.description },
+  twitter: { card: 'summary_large_image', title: c.seoTitle, description: c.description, images: '/opengraph-image' },
 }
-export default function Page() { return <><JsonLd data={offerGraph(false)} /><OfferPage/></> }
+export default function Page() { return <OfferPage id="build" /> }

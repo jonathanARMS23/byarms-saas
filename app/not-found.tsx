@@ -18,10 +18,10 @@ export default function NotFound() {
       <section className="m-section">
         <ul className="m-list">
           <li><Link href="/">Accueil</Link></li>
-          <li><Link href="/product-launch">Product Launch : développement produit au forfait</Link></li>
-          <li><Link href="/ai-operations">AI Operations : automatisation IA au forfait</Link></li>
+          <li><Link href="/product-launch">Build : création de produits numériques</Link></li>
+          <li><Link href="/ai-operations">AI : automatisation et intégration IA</Link></li>
           <li><Link href="/ada">ADA, notre AI Engineering OS</Link></li>
-        </ul>
+        <li><Link href="/care">Care : audit et fiabilisation d’applications IA</Link></li></ul>
         <div className="m-actions"><CTA /></div>
       </section>
     </Shell>

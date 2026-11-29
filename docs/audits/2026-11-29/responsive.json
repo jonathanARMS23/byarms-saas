@@ -1,0 +1,110 @@
+[
+  {
+    "route": "/",
+    "h1": "Vos ambitions numériques.Notre responsabilité technique.",
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "route": "/offres",
+    "h1": "Trois façons de faire avancer vos ambitions numériques.",
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "route": "/product-launch",
+    "h1": "De votre idée à votre produit numérique.",
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "route": "/ai-operations",
+    "h1": "L’intelligence artificielle au service de votre entreprise.",
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "route": "/care",
+    "h1": "Votre application créée avec l’IA mérite des fondations fiables.",
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "route": "/diagnostic?offre=care",
+    "h1": "Votre contexte. Nos premières questions.",
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "route": "/",
+    "h1": "Vos ambitions numériques.Notre responsabilité technique.",
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "route": "/offres",
+    "h1": "Trois façons de faire avancer vos ambitions numériques.",
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "route": "/product-launch",
+    "h1": "De votre idée à votre produit numérique.",
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "route": "/ai-operations",
+    "h1": "L’intelligence artificielle au service de votre entreprise.",
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "route": "/care",
+    "h1": "Votre application créée avec l’IA mérite des fondations fiables.",
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "route": "/diagnostic?offre=care",
+    "h1": "Votre contexte. Nos premières questions.",
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "route": "/",
+    "h1": "Vos ambitions numériques.Notre responsabilité technique.",
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "route": "/offres",
+    "h1": "Trois façons de faire avancer vos ambitions numériques.",
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "route": "/product-launch",
+    "h1": "De votre idée à votre produit numérique.",
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "route": "/ai-operations",
+    "h1": "L’intelligence artificielle au service de votre entreprise.",
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "route": "/care",
+    "h1": "Votre application créée avec l’IA mérite des fondations fiables.",
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "route": "/diagnostic?offre=care",
+    "h1": "Votre contexte. Nos premières questions.",
+    "scrollWidth": 1440,
+    "width": 1440
+  }
+]

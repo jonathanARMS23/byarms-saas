@@ -1,70 +1,37 @@
 import Link from 'next/link'
-import { Shell, Intro, CTA, Method, BottomCTA } from './Marketing'
-import { ValueCalculator } from './ValueCalculator'
-import { OffersTable } from './OffersTable'
-import { offerFaq } from '@/lib/content/faq'
+import { Shell, Intro, CTA, Offers } from './Marketing'
+import { JsonLd } from './JsonLd'
+import { category, type CategoryId } from '@/lib/content/offers'
+import { offerGraph } from '@/lib/schema'
 
-export function OfferPage({ ai = false }: { ai?: boolean }) {
-  const title = ai ? 'AI Operations' : 'Product Launch'
-  const diagnostic = `/diagnostic?offre=${ai ? 'ai' : 'product'}`
-  const included = ai
-    ? ['Un processus et un département', 'Jusqu’à trois systèmes connectés', 'Un agent principal avec validation humaine', 'Jeu d’évaluation et gestion des exceptions', 'Monitoring, plafond de coûts et formation', 'Documentation et rapport avant / après']
-    : ['Un parcours principal, jusqu’à trois rôles', 'UX/UI, frontend, backend et authentification', 'Un espace administrateur et deux intégrations', 'Tests prioritaires et déploiement', 'Analytics produit et accompagnement au lancement', 'Code, documentation et transfert au client']
-  const brief = ai
-    ? 'AI Operations est l’offre au forfait de ByARMS pour automatiser un processus métier coûteux : 29 900 € HT, 8 semaines, un système IA relié à vos outils, évalué sur une métrique convenue, avec validation humaine des exceptions, puis transféré avec sa documentation.'
-    : 'Product Launch est l’offre au forfait de ByARMS pour transformer un projet numérique en produit utilisable : 34 900 € HT, 10 semaines, un parcours prioritaire conçu, développé, testé et mis en production, puis transféré avec son code et sa documentation.'
-  const faq = offerFaq(ai)
-
+export function OfferPage({ id }: { id: CategoryId }) {
+  const c = category(id)
   return <Shell>
-    <Intro eyebrow={`Nos offres / ${title}`} title={ai ? 'Moins de tâches manuelles. Plus de capacité pour vos équipes.' : 'Lancez le produit utile. Pas une liste de fonctionnalités.'} text={ai ? 'Nous concevons un système IA relié à vos outils et évalué sur une métrique opérationnelle convenue. Le temps gagné se mesure, les exceptions restent sous contrôle.' : 'Vous avez un produit à lancer ou un outil métier à moderniser. Nous cadrons le parcours prioritaire, puis concevons et livrons une application utilisable, testée et prête à être exploitée.'}/>
-    <section className="m-section" style={{paddingTop:0}}><p className="m-brief"><strong>En bref.</strong> {brief}</p></section>
-    <section className="m-section m-detail-grid">
-      <div>
-        <p className="m-eyebrow">Le résultat à viser</p>
-        <h2>{ai ? 'Le résultat visé : du temps libéré sur un processus mesuré' : 'Le résultat visé : un parcours prioritaire en usage réel'}</h2>
-        <p>{ai ? 'Nous partons des volumes, du temps de traitement et des erreurs actuelles. Le cadrage détermine ce qui peut être automatisé et ce qui doit rester validé par vos équipes.' : 'Nous concentrons la première version sur le parcours qui permet à vos utilisateurs d’accomplir leur tâche essentielle. Les fonctionnalités secondaires ne doivent pas retarder cette validation.'}</p>
-        <h3 style={{marginTop:28}}>Comment valider la réussite ?</h3>
-        <p>{ai ? 'Un jeu de cas représentatifs, une mesure de départ (la baseline : volumes, temps de traitement, taux d’erreurs avant automatisation) et des seuils convenus : temps de traitement, qualité des résultats et gestion des exceptions. Le potentiel économique reste à confirmer sur votre situation.' : 'Un parcours prioritaire fonctionnel, des critères d’acceptation convenus et une mise en production accompagnée. La livraison ne garantit pas à elle seule l’adoption ni le succès commercial.'}</p>
-        <h3 style={{marginTop:28}}>Les conditions pour avancer</h3>
-        <p>{ai ? 'Un responsable du processus impliqué, des données accessibles et des opérateurs disponibles pour évaluer les résultats.' : 'Un décideur impliqué, des utilisateurs accessibles et une priorité de lancement clairement identifiée.'}</p>
-        <p className="m-eyebrow" style={{marginTop:36}}>Le périmètre de réalisation</p>
-        <h2>{ai ? 'Ce que comprend le forfait AI Operations' : 'Ce que comprend le forfait Product Launch'}</h2>
-        <ul className="m-list">{included.map(item=><li key={item}>{item}</li>)}</ul>
-        <p className="m-note">{ai ? 'Objectif : viser une réduction du temps de traitement, après validation de la baseline. Le Blueprint confirme la pertinence de l’IA et le potentiel économique.' : 'Idéal pour une organisation disposant d’un sponsor, d’utilisateurs accessibles et d’un objectif de lancement ou de modernisation explicite.'}</p>
-        <h3 style={{marginTop:28}}>Un besoin plus étendu ?</h3>
-        <p className="m-note">{ai ? 'Multi-workflows, plusieurs équipes ou architecture privée : Transformation de 49 900 à 89 900 € HT, sur 12 à 20 semaines.' : 'Web + mobile, marketplace ou intégrations complexes : Advanced de 49 900 à 79 900 € HT, sur 12 à 16 semaines.'}</p>
-        <p className="m-note">Tout ce qui est livré vous appartient : <Link href="/confiance">nos engagements sur le code, les données et la responsabilité</Link>. L’ingénierie s’appuie sur <Link href="/ada">ADA, notre AI Engineering OS</Link>, sous supervision humaine.</p>
-      </div>
-      <aside className="m-panel">
-        <p className="m-eyebrow">{title} / AU FORFAIT</p>
-        <p className="m-price">{ai ? '29 900' : '34 900'} € <small>HT</small></p>
-        <p>{ai ? '8' : '10'} semaines à partir du démarrage convenu.</p>
-        <CTA href={diagnostic}>Évaluer mon projet</CTA>
-        <ul className="m-list"><li>Interlocuteur francophone</li><li>Démonstration hebdomadaire</li><li>Validation à chaque jalon</li><li>{ai ? '60 jours de stabilisation' : '60 jours de garantie corrective'}</li></ul>
-        <p className="m-note">Prix et calendrier confirmés après cadrage. Services tiers et changements de périmètre exclus.</p>
-      </aside>
+    <JsonLd data={offerGraph(id)} />
+    <Intro eyebrow={`Nos offres / ${c.name}`} title={c.title} text={c.result} />
+    <section className="m-section m-offer-intro" style={{ paddingTop: 0 }}>
+      <p className="m-brief"><strong>Pour qui ?</strong> {c.audience}</p>
+      <div className="m-actions"><CTA href={`/diagnostic?offre=${id}`}>{c.plans[0].cta}</CTA><Link className="m-text-link" href={id === 'ai' ? '/cas-usage' : '#modalites'}>{id === 'ai' ? 'Explorer les cas d’usage' : id === 'care' ? 'Découvrir notre approche' : 'Découvrir nos modalités'}</Link></div>
     </section>
-    <section className="m-section" style={{paddingTop:0}}>
-      <div className="m-panel">
-        <p className="m-eyebrow">Commencer par la clarté</p>
-        <h2>{ai ? 'AI Opportunity Blueprint : 10 jours pour décider' : 'Product Blueprint : 10 jours de cadrage avant la réalisation'}</h2>
-        <p style={{marginTop:20}}>10 jours · 4 900 € HT. {ai ? 'Cartographie du processus, baseline (la mesure de départ), potentiel de valeur, prototype, risques et décision go/no-go (poursuivre ou arrêter).' : 'Ateliers, parcours utilisateurs, prototype, architecture, roadmap et budget.'}</p>
-        <p>Le Blueprint est la phase de cadrage qui précède la réalisation. Avant d’engager le budget, déterminez ce qui mérite d’être construit. Vous repartez avec un périmètre prioritaire, les risques et les éléments de budget pour décider de poursuivre, réorienter ou arrêter.</p>
-        <CTA href={diagnostic}>Évaluer mon projet</CTA>
-      </div>
+    <section className="m-section m-detail-grid" style={{ paddingTop: 0 }}>
+      <div><p className="m-eyebrow">Votre enjeu</p><h2>{id === 'build' ? 'Construire le bon produit, avec un cadre clair.' : id === 'ai' ? 'Moins de manipulations. Plus de capacité utile.' : 'Une application qui fonctionne. Des risques à comprendre.'}</h2><ul className="m-list">{c.problems.map(p => <li key={p}>{p}</li>)}</ul></div>
+      <aside className="m-panel"><h3>Une responsabilité technique identifiée</h3><p>ByARMS cadre et réalise les prestations acceptées. Notre production est augmentée par <Link href="/ada">ADA</Link>, sous supervision humaine, avec des contrôles et livrables vérifiables.</p><p>Vous connaissez le périmètre, les critères de validation et les conditions avant engagement. Vous gardez la maîtrise des décisions métier.</p><Link className="m-text-link" href="/confiance">Consulter nos engagements</Link></aside>
     </section>
-    <section className="m-section" style={{paddingTop:0}}>
-      <div className="m-section-head"><div><p className="m-eyebrow">Toutes les formules</p><h2>Comparer les formules ByARMS</h2></div><p>Du cadrage de 10 jours aux programmes de 20 semaines.</p></div>
-      <OffersTable />
+    <section className="m-section" id="modalites" style={{ paddingTop: 0 }}>
+      <div className="m-section-head"><div><p className="m-eyebrow">Deux modalités, un périmètre convenu</p><h2>{id === 'build' ? 'Un projet à livrer ou un produit à faire évoluer ?' : id === 'ai' ? 'Automatiser un processus ou enrichir un logiciel ?' : 'D’abord comprendre. Puis corriger les priorités.'}</h2></div></div>
+      <div className="m-plan-grid">{c.plans.map(plan => <article key={plan.id} className="m-panel m-plan" id={plan.id}>
+        <p className="m-eyebrow">{plan.monthly ? 'Production continue' : id === 'care' ? 'Mission au périmètre défini' : 'Projet au forfait'}</p>
+        <h3>{plan.name}</h3><p className="m-plan-price">{plan.price}</p><p>{plan.description}</p>
+        <ul className="m-list">{plan.included.map(item => <li key={item}>{item}</li>)}</ul>
+        <p className="m-note">{plan.note}</p><CTA href={`/diagnostic?offre=${plan.contact}`}>{plan.cta}</CTA>
+      </article>)}</div>
+      {id === 'build' && <p className="m-note">Build Subscription reprend l’offre Infinite. Le diagnostic inclus est une prise en main initiale ; pour une analyse technique et sécurité approfondie d’une application créée avec l’IA, découvrez <Link href="/care">Care Audit</Link>.</p>}
+      {id === 'ai' && <p className="m-note">Les exemples de <Link href="/cas-usage">cas d’usage</Link> illustrent des possibilités, sans constituer un ensemble systématiquement inclus. Les projets complexes peuvent dépasser les fourchettes indicatives. Les services tiers et consommations d’API sont distincts.</p>}
     </section>
-    {ai && <section className="m-section"><ValueCalculator/></section>}
-    <Method/>
-    <section className="m-section" style={{paddingTop:0}}>
-      <h2>Questions fréquentes sur {title}</h2>
-      <div className="m-faq">
-        {faq.map(item => <details key={item.q}><summary>{item.q}</summary><p>{item.a}</p>{item.link && <p><Link className="m-text-link" href={item.link.href}>{item.link.label} ↗</Link></p>}</details>)}
-      </div>
-    </section>
-    <BottomCTA/>
+    <section className="m-section" style={{ paddingTop: 0 }}><div className="m-section-head"><div><p className="m-eyebrow">La collaboration</p><h2>Des décisions claires à chaque étape.</h2></div></div><div className="m-steps">{c.steps.map(([title, text]) => <article key={title}><h3>{title}</h3><p>{text}</p></article>)}</div></section>
+    <section className="m-section" style={{ paddingTop: 0 }}><div className="m-panel"><p className="m-eyebrow">Responsabilités et garanties</p><h2>Le contrat fixe le cadre. Nous portons la réalisation.</h2><p style={{ marginTop: 24 }}>{c.commitments}</p><p>Vous fournissez les accès et droits nécessaires, choisissez les priorités métier et validez les critères convenus. Les changements de périmètre sont documentés et soumis à votre accord avant réalisation.</p><p>Les droits sur les livrables, la confidentialité, les fournisseurs autorisés et les modalités de transfert sont précisés au contrat. ADA et les composants préexistants ne sont pas automatiquement transférés.</p><Link className="m-text-link" href="/confiance">Code, données, réception et garanties en détail</Link></div></section>
+    <section className="m-section" style={{ paddingTop: 0 }}><h2>Vos questions sur {c.name}</h2><div className="m-faq">{c.faq.map(({ q, a }) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></section>
+    <section className="m-closing"><p className="m-eyebrow">Un premier échange, sans engagement</p><h2>{id === 'build' ? 'Votre vision mérite une réalisation solide.' : id === 'ai' ? 'Partons d’un problème métier concret.' : 'Faites le point sur votre application.'}</h2><CTA href={`/diagnostic?offre=${id}`}>{c.plans[0].cta}</CTA><p>Démonstrations, références et présentations techniques sur demande. Aucune démonstration obligatoire.</p></section>
+    <Offers exclude={id} />
   </Shell>
 }

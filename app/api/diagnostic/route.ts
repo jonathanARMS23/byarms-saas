@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
-import { choices, qualify, type Answers } from '@/lib/qualification'
+import { choices, qualify, offerLabels, type Answers } from '@/lib/qualification'
 
 export async function POST(req:NextRequest) {
   try {
@@ -19,6 +19,6 @@ export async function POST(req:NextRequest) {
     const answers:Answers={...a,problem:a.problem.trim()};const result=qualify(answers)
     const source=typeof body.source==='string'?body.source.slice(0,100):'direct'
     const message=`DIAGNOSTIC ${result.version}\nEntreprise : ${body.company.trim()}\nOffre : ${answers.offer}\nScore interne : ${result.score}/10\nOrientation : ${result.route}\nSource : ${source}\nConsentement contact : ${new Date().toISOString()}\n\n${JSON.stringify(answers,null,2)}`
-    try{const record=await prisma.demande.create({data:{name:body.name.trim(),email:body.email.trim().toLowerCase(),sujet:`Diagnostic / ${answers.offer==='ai'?'AI Operations':answers.offer==='product'?'Product Launch':'Orientation'}`,budget:answers.budget,message}});return NextResponse.json({ok:true,id:record.id},{status:201})}catch{return NextResponse.json({error:'Enregistrement indisponible'},{status:503})}
+    try{const record=await prisma.demande.create({data:{name:body.name.trim(),email:body.email.trim().toLowerCase(),sujet:`Diagnostic / ${offerLabels[answers.offer]}`,budget:answers.budget,message}});return NextResponse.json({ok:true,id:record.id},{status:201})}catch{return NextResponse.json({error:'Enregistrement indisponible'},{status:503})}
   }catch{return NextResponse.json({error:'Informations invalides'},{status:400})}
 }

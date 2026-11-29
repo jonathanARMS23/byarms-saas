@@ -38,7 +38,7 @@ export default function Page() {
         <p className="m-eyebrow" style={{marginTop:36}}>Ce que cela signifie pour un client</p>
         <h2>Pourquoi cela compte quand vous confiez un projet</h2>
         <p>Pour un client, l’enjeu n’est pas l’outil mais ses conséquences : un code cohérent avec le reste du projet, des modifications limitées à ce qui a été demandé, des données qui ne partent pas chez un fournisseur non autorisé, et une revue humaine avant chaque livraison. Un prestataire qui développe avec l’IA sans ce cadre livre plus vite, mais vous fait porter le risque.</p>
-        <p>ByARMS applique ce cadre sur ses deux offres, <Link href="/product-launch">Product Launch</Link> et <Link href="/ai-operations">AI Operations</Link>, et le décrit dans <Link href="/confiance">ses engagements sur le code, les données et la responsabilité</Link>.</p>
+        <p>ByARMS applique ce cadre à <Link href="/product-launch">Build</Link>, <Link href="/ai-operations">AI</Link> et <Link href="/care">Care</Link>, et le décrit dans <Link href="/confiance">ses engagements sur le code, les données et la responsabilité</Link>.</p>
       </div>
       <aside className="m-panel">
         <p className="m-eyebrow">Questions à poser à un prestataire</p>

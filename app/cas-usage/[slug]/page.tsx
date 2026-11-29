@@ -31,7 +31,7 @@ export default async function Page({ params }: Params) {
   const others = USE_CASES.filter(o => o.slug !== u.slug)
   return <Shell>
     <JsonLd data={pageGraph([{ name: 'Cas d’usage', path: '/cas-usage' }, { name: u.name, path: `/cas-usage/${u.slug}` }])} />
-    <Intro eyebrow="AI Operations / Cas d’usage" title={u.title} text={u.description} />
+    <Intro eyebrow="AI / Cas d’usage" title={u.title} text={u.description} />
     <section className="m-section" style={{paddingTop:0}}><p className="m-brief"><strong>En bref.</strong> {u.brief}</p></section>
     <section className="m-section m-detail-grid" style={{paddingTop:0}}>
       <div>
@@ -55,14 +55,14 @@ export default async function Page({ params }: Params) {
         <ul className="m-list">{u.systems.map(s => <li key={s}>{s}</li>)}</ul>
         <p className="m-eyebrow" style={{marginTop:28}}>Conditions de réussite</p>
         <ul className="m-list">{u.conditions.map(s => <li key={s}>{s}</li>)}</ul>
-        <p className="m-note">Périmètre de l’offre <Link href="/ai-operations">AI Operations</Link> : un processus, jusqu’à trois systèmes connectés, un agent principal avec validation humaine, 8 semaines, 29 900 € HT. Le Blueprint de 10 jours, 4 900 € HT, confirme la pertinence avant d’engager la réalisation.</p>
+        <p className="m-note">Ces interventions illustrent des possibilités, pas un ensemble systématiquement inclus. <Link href="/ai-operations">AI Automation</Link> : 1 000 à 7 900 € HT indicatifs. AI Integration : 2 000 à 14 900 € HT indicatifs. Le périmètre, les connexions et les tests sont convenus avant engagement ; projets complexes sur mesure.</p>
         <CTA href="/diagnostic?offre=ai" />
       </aside>
     </section>
     <section className="m-section" style={{paddingTop:0}}>
       <div className="m-section-head"><div><p className="m-eyebrow">Autres cas d’usage</p><h2>Deux autres processus détaillés</h2></div><p><Link className="m-text-link" href="/cas-usage">Tous les cas d’usage ↗</Link></p></div>
       <div className="m-offers">
-        {others.map(o => <Link key={o.slug} href={`/cas-usage/${o.slug}`} className="m-offer"><div className="m-offer-top"><span>AI OPERATIONS</span></div><h3>{o.name}</h3><p>{o.description}</p><div className="m-offer-bottom"><span>Lire la fiche</span><span aria-hidden="true">→</span></div></Link>)}
+        {others.map(o => <Link key={o.slug} href={`/cas-usage/${o.slug}`} className="m-offer"><div className="m-offer-top"><span>AI</span></div><h3>{o.name}</h3><p>{o.description}</p><div className="m-offer-bottom"><span>Lire la fiche</span><span aria-hidden="true">→</span></div></Link>)}
       </div>
     </section>
     <BottomCTA />
